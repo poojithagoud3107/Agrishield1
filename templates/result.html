@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('result_heading') }} - {{ t('brand_name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <div>
+        <h2 class="fw-bold mb-1">{{ t('result_heading') }}</h2>
+        <p class="text-muted mb-0">{{ t('result_subheading') }}</p>
+      </div>
+      <div>
+        <a href="{{ url_for('predict') }}" class="btn btn-outline-secondary">
+          &larr; {{ t('btn_modify') }}
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. CROP RECOMMENDATION CARD -->
+    <div class="card mb-4 border-success shadow-sm">
+      <div class="card-header card-header-agro d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h4 class="mb-0">🌾 {{ t('crop_card_title') }}</h4>
+        <span class="badge bg-light text-dark fw-bold">{{ t('hnb_badge') }}</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row align-items-center mb-4">
+          <div class="col-md-7">
+            <span class="text-uppercase tracking-wider text-muted small fw-bold">{{ t('recommended_crop_label') }}</span>
+            <h1 class="display-5 fw-bold text-success mb-2">{{ t_crop(crop_result.predicted_crop) }}</h1>
+            <p class="mb-0 text-secondary">
+              {{ t('crop_align_msg') }}
+              <strong>{{ t_crop(crop_result.predicted_crop) }}</strong>.
+            </p>
+          </div>
+          <div class="col-md-5 text-md-end mt-3 mt-md-0">
+            <div class="p-3 bg-light rounded-3 d-inline-block border text-center">
+              <span class="text-muted small d-block mb-1">{{ t('model_score_label') }}</span>
+              <span class="fs-2 fw-bold text-success">{{ crop_result.model_score }}%</span>
+              <span class="d-block small text-muted" style="font-size: 0.75rem;">{{ t('uncalibrated_note') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top 3 Alternatives -->
+        <h6 class="fw-bold text-dark mb-2">{{ t('alt_crops_title') }}</h6>
+        <div class="row g-2 mb-4">
+          {% for alt in crop_result.top3_recommendations %}
+            <div class="col-md-4">
+              <div class="p-2 border rounded bg-light d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">{{ t_crop(alt.crop) }}</span>
+                <span class="badge bg-secondary">{{ alt.score }}% {{ t('score_word') }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Explainability Box -->
+        <div class="card border-0 bg-light p-3 rounded-3">
+          <h6 class="fw-bold text-dark mb-2">
+            🔍 {{ t('explain_title') }}
+          </h6>
+          <p class="small text-muted mb-3">
+            {{ t('explain_desc') }}
+          </p>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>{{ t('th_feature') }}</th>
+                  <th>{{ t('th_observed_val') }}</th>
+                  <th>{{ t('th_log_contrib') }}</th>
+                  <th>{{ t('th_influence') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for feat, log_val in crop_result.feature_log_contributions.items() %}
+                  <tr>
+                    <td class="fw-semibold">{{ t_feat(feat) }}</td>
+                    <td>{{ user_inputs.get(feat, '-') }}</td>
+                    <td><code>{{ "%.4f"|format(log_val) }}</code></td>
+                    <td>
+                      {% if log_val > -1.0 %}
+                        <span class="badge bg-success">{{ t('badge_high_support') }}</span>
+                      {% elif log_val > -2.5 %}
+                        <span class="badge bg-info text-dark">{{ t('badge_mod_support') }}</span>
+                      {% else %}
+                        <span class="badge bg-warning text-dark">{{ t('badge_constraining') }}</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FERTILIZER RECOMMENDATION CARD -->
+    <div class="card mb-4 border-warning shadow-sm">
+      <div class="card-header card-header-soil d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h4 class="mb-0">🧪 {{ t('fert_card_title') }}</h4>
+        <span class="badge bg-light text-dark fw-bold">{{ t('hnb_badge') }}</span>
+      </div>
+      <div class="card-body p-4">
+        {% if fertilizer_result.unsupported_crop %}
+          <!-- Transparent notification of unmapped taxonomy -->
+          <div class="alert alert-warning mb-4" role="alert">
+            <h5 class="alert-heading fw-bold">⚠️ {{ t('taxonomy_notice_title') }}</h5>
+            <p class="mb-2">
+              <strong>{{ t('recommended_crop_label') }}: {{ t_crop(crop_result.predicted_crop) }}</strong> &mdash;
+              {{ t('taxonomy_notice_body') }}
+            </p>
+            <hr>
+            <p class="mb-0 small">
+              {{ t('taxonomy_notice_integrity') }}
+            </p>
+          </div>
+        {% else %}
+          <div class="row align-items-center mb-4">
+            <div class="col-md-7">
+              <span class="text-uppercase tracking-wider text-muted small fw-bold">{{ t('recommended_fert_label') }}</span>
+              <h1 class="display-5 fw-bold text-primary mb-2">{{ t_fert(fertilizer_result.predicted_fertilizer) }}</h1>
+              <p class="mb-0 text-secondary">
+                {{ t('target_crop_used_label') }} <strong>{{ t_crop(target_crop_used) }}</strong> &bull;
+                {{ t('soil_type_used_label') }} <strong>{{ t_soil(user_inputs.get('soil_type', 'N/A')) }}</strong>
+              </p>
+            </div>
+            <div class="col-md-5 text-md-end mt-3 mt-md-0">
+              <div class="p-3 bg-light rounded-3 d-inline-block border text-center">
+                <span class="text-muted small d-block mb-1">{{ t('model_score_label') }}</span>
+                <span class="fs-2 fw-bold text-primary">{{ fertilizer_result.model_score }}%</span>
+                <span class="d-block small text-muted" style="font-size: 0.75rem;">{{ t('uncalibrated_note') }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 3 Fertilizer Candidates -->
+          <h6 class="fw-bold text-dark mb-2">{{ t('alt_fert_title') }}</h6>
+          <div class="row g-2 mb-4">
+            {% for alt in fertilizer_result.top3_fertilizers %}
+              <div class="col-md-4">
+                <div class="p-2 border rounded bg-light d-flex justify-content-between align-items-center">
+                  <span class="fw-semibold">{{ t_fert(alt.fertilizer) }}</span>
+                  <span class="badge bg-secondary">{{ alt.score }}% {{ t('score_word') }}</span>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Fertilizer Explainability -->
+          <div class="card border-0 bg-light p-3 rounded-3 mb-4">
+            <h6 class="fw-bold text-dark mb-2">
+              🔍 {{ t('fert_contrib_title') }}
+            </h6>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered bg-white mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>{{ t('th_feature') }}</th>
+                    <th>{{ t('th_val_provided') }}</th>
+                    <th>{{ t('th_log_likelihood') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for feat, log_val in fertilizer_result.feature_log_contributions.items() %}
+                    <tr>
+                      <td class="fw-semibold">{{ t_feat(feat) }}</td>
+                      <td>
+                        {% if feat == 'soil_type' %}
+                          {{ t_soil(user_inputs.get(feat, '-')) }}
+                        {% elif feat == 'crop_type' %}
+                          {{ t_crop(user_inputs.get(feat, '-')) }}
+                        {% else %}
+                          {{ user_inputs.get(feat, '-') }}
+                        {% endif %}
+                      </td>
+                      <td><code>{{ "%.4f"|format(log_val) }}</code></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mandatory Agronomic Disclaimer -->
+          <div class="disclaimer-box">
+            <strong>⚠️ {{ t('disclaimer_heading') }}</strong>
+            <p class="mb-0 mt-1">{{ t('disclaimer_text') }}</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 3. INPUT PARAMETERS AUDIT SUMMARY -->
+    <div class="card mb-4">
+      <div class="card-header bg-light">
+        <h5 class="mb-0 text-dark fw-bold">📋 {{ t('audit_title') }}</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('n') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('n', '-') }} kg/ha</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('p') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('p', '-') }} kg/ha</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('k') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('k', '-') }} kg/ha</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('ph') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('ph', '-') }}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('temperature') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('temperature', '-') }} °C</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('humidity') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('humidity', '-') }} %</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('rainfall') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('rainfall', '-') }} mm</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded text-center">
+              <div class="small text-muted">{{ t_feat('moisture') }}</div>
+              <div class="fw-bold">{{ user_inputs.get('moisture', '-') }} %</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

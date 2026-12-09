@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('error_heading') }} - {{ t('brand_name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-5">
+  <div class="col-md-8 col-lg-6 text-center">
+    <div class="card p-5 shadow-sm border-0">
+      <div class="mb-3">
+        <span class="fs-1">🌾</span>
+      </div>
+      <h2 class="fw-bold text-danger mb-2">{{ t('error_heading') }}</h2>
+      <p class="text-muted mb-4 lead">
+        {{ error_message or t('error_default_msg') }}
+      </p>
+      {% if error_code %}
+        <div class="mb-4">
+          <span class="badge bg-secondary">Status Code: {{ error_code }}</span>
+        </div>
+      {% endif %}
+      <div>
+        <a href="{{ url_for('index') }}" class="btn btn-agro me-2">{{ t('btn_return_home') }}</a>
+        <a href="{{ url_for('predict') }}" class="btn btn-outline-secondary">{{ t('btn_back_predict') }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

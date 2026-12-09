@@ -1,0 +1,198 @@
+/* Agricultural Decision Support System Styling */
+:root {
+  --primary-green: #2d6a4f;
+  --dark-green: #1b4332;
+  --light-green: #d8f3dc;
+  --accent-green: #52b788;
+  --soil-brown: #6f4e37;
+  --soil-light: #b08968;
+  --soil-sand: #f4ede4;
+  --bg-light: #f8faf8;
+  --text-dark: #212529;
+  --text-muted: #6c757d;
+  --border-color: #e2e8f0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar-custom {
+  background-color: var(--dark-green);
+  border-bottom: 3px solid var(--accent-green);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #ffffff !important;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: #e0f2e9 !important;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Cards */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  background: #ffffff;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.card-header-agro {
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  border-bottom: none;
+}
+
+.card-header-soil {
+  background: linear-gradient(135deg, var(--soil-brown), var(--soil-light));
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  border-bottom: none;
+}
+
+/* Badges & Accents */
+.badge-agro {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+}
+
+.badge-soil {
+  background-color: var(--soil-sand);
+  color: var(--soil-brown);
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Buttons */
+.btn-agro {
+  background-color: var(--primary-green);
+  border-color: var(--primary-green);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-agro:hover {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+  color: #ffffff;
+}
+
+.btn-soil {
+  background-color: var(--soil-brown);
+  border-color: var(--soil-brown);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+}
+
+.btn-soil:hover {
+  background-color: #553b28;
+  border-color: #553b28;
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+  color: #ffffff;
+  padding: 3.5rem 1rem;
+  border-radius: 16px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 8px 24px rgba(27, 67, 50, 0.18);
+}
+
+.hero-subtitle {
+  color: #b7e4c7;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Form Styles */
+.form-label {
+  font-weight: 600;
+  color: #2b3a32;
+  font-size: 0.92rem;
+  margin-bottom: 0.3rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.25);
+}
+
+.input-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Tables */
+.table-agro thead {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+}
+
+/* Footer */
+footer {
+  background-color: #12251b;
+  color: #c7ded2;
+  padding: 1.75rem 0;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Disclaimers */
+.disclaimer-box {
+  background-color: #fff9e6;
+  border-left: 4px solid #f59e0b;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-banner {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+}

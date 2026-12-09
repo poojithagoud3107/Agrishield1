@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('nav_methodology') }} - {{ t('brand_name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <div class="mb-4">
+      <span class="badge bg-success mb-2 px-3 py-2 text-uppercase">{{ t('meth_badge') }}</span>
+      <h2 class="fw-bold mb-1">{{ t('meth_title') }}</h2>
+      <p class="lead text-muted">{{ t('meth_subtitle') }}</p>
+    </div>
+
+    <!-- 1. Offline Training Workflow -->
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header card-header-agro">
+        <h5 class="mb-0">{{ t('meth_offline_header') }}</h5>
+      </div>
+      <div class="card-body p-4">
+        <p class="text-secondary mb-4">
+          The offline training pipeline is designed to eliminate data leakage. All discretization cutoffs, 
+          categorical codes, and joint frequency matrices are calculated strictly on the training partition.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 1: Data Ingestion</span>
+              <h6 class="fw-bold">Dataset Normalization & Verification</h6>
+              <p class="small text-muted mb-0">
+                Load raw CSVs (2,200 crop rows, 99 fertilizer rows). Standardize column casing, strip trailing spaces, 
+                and audit for missing values and duplicates.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 2: Partitioning</span>
+              <h6 class="fw-bold">Stratified 80/20 Train/Test Split</h6>
+              <p class="small text-muted mb-0">
+                Perform stratified splitting with a fixed seed (42). 20% of data is strictly sequestered for 
+                unbiased generalization testing.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 3: Feature Engineering</span>
+              <h6 class="fw-bold">Quantile Discretization (Train Only)</h6>
+              <p class="small text-muted mb-0">
+                Compute equal-frequency bin edges on continuous features (5 bins for crop, 3 for fertilizer). 
+                Encode categories with an explicit reserved unseen category code.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 4: HNB Learning</span>
+              <h6 class="fw-bold">Closed-Form Parameter Estimation</h6>
+              <p class="small text-muted mb-0">
+                Count univariate $N(a_i, c)$ and bivariate $N(a_i, a_j, c)$ frequencies. Apply Laplace smoothing. 
+                Compute Conditional Mutual Information (CMI) and hidden parent influence weights $W_{ij}$.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 5: Baseline Benchmarking</span>
+              <h6 class="fw-bold">Categorical Naive Bayes Training</h6>
+              <p class="small text-muted mb-0">
+                Fit standard Naive Bayes on the identical discretized representation to honestly benchmark 
+                the empirical impact of hidden parent dependencies.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+              <span class="badge bg-primary mb-2">Step 6: Serialization</span>
+              <h6 class="fw-bold">Artifacts & Metrics Export</h6>
+              <p class="small text-muted mb-0">
+                Serialize models and preprocessors via Joblib. Compute confusion matrices and export 
+                true empirical metrics to <code>metrics.json</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Live Online Prediction Workflow -->
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header card-header-soil">
+        <h5 class="mb-0">{{ t('meth_online_header') }}</h5>
+      </div>
+      <div class="card-body p-4">
+        <p class="text-secondary mb-4">
+          The online inference pipeline handles real-time user inputs, strict server-side bounds checking, 
+          out-of-range clamping, and model explainability.
+        </p>
+
+        <!-- Visual Flow Pipeline -->
+        <div class="p-3 bg-light rounded border mb-4">
+          <div class="row text-center g-2 align-items-center">
+            <div class="col-md-2">
+              <div class="p-2 bg-white rounded border fw-bold small text-success">
+                1. User Input Form
+              </div>
+            </div>
+            <div class="col-md-1 text-muted d-none d-md-block">&rarr;</div>
+            <div class="col-md-2">
+              <div class="p-2 bg-white rounded border fw-bold small text-primary">
+                2. Server Range Validation
+              </div>
+            </div>
+            <div class="col-md-1 text-muted d-none d-md-block">&rarr;</div>
+            <div class="col-md-2">
+              <div class="p-2 bg-white rounded border fw-bold small text-warning text-dark">
+                3. Quantile Discretization
+              </div>
+            </div>
+            <div class="col-md-1 text-muted d-none d-md-block">&rarr;</div>
+            <div class="col-md-2">
+              <div class="p-2 bg-white rounded border fw-bold small text-danger">
+                4. HNB Inference Engine
+              </div>
+            </div>
+            <div class="col-md-1 text-muted d-none d-md-block">&rarr;</div>
+            <div class="col-md-1">
+              <div class="p-2 bg-success text-white rounded border fw-bold small">
+                5. Report
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="text-secondary mb-0">
+          <li class="mb-2">
+            <strong>Input Validation:</strong> Verifies each input against physical agronomic constraints (e.g. $pH \in [2.0, 12.0]$, Nitrogen $\in [0, 200]$). Malformed or hostile inputs are immediately rejected with informative user feedback.
+          </li>
+          <li class="mb-2">
+            <strong>Out-of-Bounds Clamping:</strong> Input values beyond training extremes are safely mapped to the lowest or highest quantile bin without crashing or generating unhandled exceptions.
+          </li>
+          <li class="mb-2">
+            <strong>Log-Space Posterior Scoring:</strong> Evaluates $\arg\max_c [ \log P(c) + \sum_{i} \log P(a_i \mid a_{hpi}, c) ]$ in log-space using the log-sum-exp trick for numerical stability.
+          </li>
+          <li class="mb-0">
+            <strong>Explainability Decomposition:</strong> Extracts the hidden-parent log-likelihood $\log P(a_i \mid a_{hpi}, c^*)$ for each attribute, highlighting which soil and climate factors contributed most positively to the selected crop and fertilizer.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('nav_recommend') }} - {{ t('brand_name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <div>
+        <h2 class="fw-bold mb-1">{{ t('predict_heading') }}</h2>
+        <p class="text-muted mb-0">{{ t('predict_subheading') }}</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <label for="load-preset-btn" class="form-label mb-0 small fw-bold text-secondary">{{ t('quick_sample_label') }}</label>
+        <select id="load-preset-btn" class="form-select form-select-sm" style="width: auto;">
+          <option value="">{{ t('quick_sample_choose') }}</option>
+          <option value="rice">{{ t('sample_rice') }}</option>
+          <option value="cotton">{{ t('sample_cotton') }}</option>
+          <option value="maize">{{ t('sample_maize') }}</option>
+        </select>
+      </div>
+    </div>
+
+    <form id="prediction-form" method="POST" action="{{ url_for('predict') }}" data-range-alert="{{ t('js_range_alert') }}">
+      <!-- SECTION A: Soil Nutrients & Climate -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header card-header-agro d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="fs-5">{{ t('section_a_title') }}</span>
+          <span class="badge bg-light text-dark">{{ t('section_a_badge') }}</span>
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="n" class="form-label">{{ t_feat('n') }} <span class="input-hint">(0 - 200 kg/ha)</span></label>
+              <input type="number" step="any" min="0" max="200" class="form-control" id="n" name="n" 
+                     value="{{ inputs.get('n', '') }}" placeholder="e.g. 90" required>
+            </div>
+            <div class="col-md-4">
+              <label for="p" class="form-label">{{ t_feat('p') }} <span class="input-hint">(0 - 200 kg/ha)</span></label>
+              <input type="number" step="any" min="0" max="200" class="form-control" id="p" name="p" 
+                     value="{{ inputs.get('p', '') }}" placeholder="e.g. 42" required>
+            </div>
+            <div class="col-md-4">
+              <label for="k" class="form-label">{{ t_feat('k') }} <span class="input-hint">(0 - 300 kg/ha)</span></label>
+              <input type="number" step="any" min="0" max="300" class="form-control" id="k" name="k" 
+                     value="{{ inputs.get('k', '') }}" placeholder="e.g. 43" required>
+            </div>
+
+            <div class="col-md-3">
+              <label for="temperature" class="form-label">{{ t_feat('temperature') }} <span class="input-hint">(0 - 60 °C)</span></label>
+              <input type="number" step="any" min="0" max="60" class="form-control" id="temperature" name="temperature" 
+                     value="{{ inputs.get('temperature', '') }}" placeholder="e.g. 21.5" required>
+            </div>
+            <div class="col-md-3">
+              <label for="humidity" class="form-label">{{ t_feat('humidity') }} <span class="input-hint">(0 - 100 %)</span></label>
+              <input type="number" step="any" min="0" max="100" class="form-control" id="humidity" name="humidity" 
+                     value="{{ inputs.get('humidity', '') }}" placeholder="e.g. 80.0" required>
+            </div>
+            <div class="col-md-3">
+              <label for="ph" class="form-label">{{ t_feat('ph') }} <span class="input-hint">(2.0 - 12.0)</span></label>
+              <input type="number" step="any" min="2.0" max="12.0" class="form-control" id="ph" name="ph" 
+                     value="{{ inputs.get('ph', '') }}" placeholder="e.g. 6.5" required>
+            </div>
+            <div class="col-md-3">
+              <label for="rainfall" class="form-label">{{ t_feat('rainfall') }} <span class="input-hint">(0 - 1000 mm)</span></label>
+              <input type="number" step="any" min="0" max="1000" class="form-control" id="rainfall" name="rainfall" 
+                     value="{{ inputs.get('rainfall', '') }}" placeholder="e.g. 200.0" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: Soil Type, Moisture & Target Crop -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header card-header-soil d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="fs-5">{{ t('section_b_title') }}</span>
+          <span class="badge bg-light text-dark">{{ t('section_b_badge') }}</span>
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="soil_type" class="form-label">{{ t_feat('soil_type') }}</label>
+              <select class="form-select" id="soil_type" name="soil_type" required>
+                <option value="">{{ t('select_soil_placeholder') }}</option>
+                {% for st in supported_soil_types %}
+                  <option value="{{ st }}" {% if inputs.get('soil_type') == st %}selected{% endif %}>{{ t_soil(st) }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="moisture" class="form-label">{{ t_feat('moisture') }} <span class="input-hint">(0 - 100 %)</span></label>
+              <input type="number" step="any" min="0" max="100" class="form-control" id="moisture" name="moisture" 
+                     value="{{ inputs.get('moisture', '') }}" placeholder="e.g. 45" required>
+            </div>
+
+            <div class="col-md-4">
+              <label for="crop_type" class="form-label">{{ t('target_crop_label') }}</label>
+              <select class="form-select" id="crop_type" name="crop_type">
+                <option value="AUTO" {% if not inputs.get('crop_type') or inputs.get('crop_type') == 'AUTO' %}selected{% endif %}>
+                  {{ t('crop_auto_option') }}
+                </option>
+                {% for cr in supported_fertilizer_crops %}
+                  <option value="{{ cr }}" {% if inputs.get('crop_type') == cr %}selected{% endif %}>{{ t_crop(cr) }}</option>
+                {% endfor %}
+              </select>
+              <div class="input-hint mt-1">{{ t('crop_auto_hint') }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <button type="reset" class="btn btn-outline-secondary">{{ t('btn_reset') }}</button>
+        <button type="submit" class="btn btn-agro btn-lg px-4">
+          {{ t('btn_submit') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
