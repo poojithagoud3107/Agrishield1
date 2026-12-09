@@ -222,3 +222,48 @@ def test_localized_prediction_result_telugu_and_hindi(client):
     assert resp_hi.status_code == 200
     assert "मृदा स्थिति".encode("utf-8") in resp_hi.data
 
+
+def test_official_home_kpi_and_agri_widget_present(client):
+    """Official UI check: home page renders real metrics KPIs and Agri chat widget."""
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert b"2200" in resp.data
+    assert b"94.77%" in resp.data
+    assert b"agri-chat-drawer" in resp.data
+    assert b"Chat with Agri" in resp.data
+
+
+def test_agri_chatbot_multilingual_and_live_prediction(client):
+    """Agri chatbot test: handles metrics lookup, HNB explanation, script detection, and inline prediction."""
+    # 1. Real metrics query in English
+    resp_m = client.post("/api/chat", json={"message": "What is the model accuracy?"})
+    assert resp_m.status_code == 200
+    data_m = resp_m.get_json()
+    assert data_m["intent"] == "metrics"
+    assert "94.77%" in data_m["reply"]
+
+    # 2. Inline live HNB crop prediction via chat in Telugu session
+    client.get("/set-language/te")
+    resp_p = client.post("/api/chat", json={"message": "N=90 P=42 K=43 temp=21 humidity=82 ph=6.5 rainfall=202"})
+    assert resp_p.status_code == 200
+    data_p = resp_p.get_json()
+    assert data_p["intent"] == "live_prediction"
+    assert data_p["lang"] == "te"
+    assert "వరి (Rice)" in data_p["reply"]
+
+    # 3. Auto-detect Tamil script regardless of session language
+    resp_ta = client.post("/api/chat", json={"message": "வணக்கம் Agri"})
+    assert resp_ta.status_code == 200
+    data_ta = resp_ta.get_json()
+    assert data_ta["lang"] == "ta"
+    assert "வணக்கம்" in data_ta["reply"]
+
+    # 4. HNB math query in Hindi
+    client.get("/set-language/hi")
+    resp_hi = client.post("/api/chat", json={"message": "How does HNB work?"})
+    assert resp_hi.status_code == 200
+    data_hi = resp_hi.get_json()
+    assert data_hi["intent"] == "hnb_explain"
+    assert "Jiang et al. (2009)" in data_hi["reply"]
+
+

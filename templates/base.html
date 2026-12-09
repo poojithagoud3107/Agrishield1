@@ -10,14 +10,24 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
+  <!-- Official Institutional Top Strip -->
+  <div class="official-top-strip d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span>{{ t('official_top_bar') }}</span>
+      <span>🌐 {{ active_language.native }}</span>
+    </div>
+  </div>
+
   <!-- Header / Navigation -->
   <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
     <div class="container">
       <a class="navbar-brand" href="{{ url_for('index') }}">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-        </svg>
+        <span class="brand-emblem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
         <span>{{ t('brand_name') }}</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,6 +93,44 @@
   <main class="container my-4">
     {% block content %}{% endblock %}
   </main>
+
+  <!-- Floating Agri Personal Multilingual AI Assistant -->
+  <button type="button" id="agri-fab" class="agri-fab" aria-label="{{ t('agri_fab_label') }}">
+    <span>🤖</span>
+    <span>{{ t('agri_fab_label') }}</span>
+  </button>
+
+  <div id="agri-chat-drawer" class="agri-chat-drawer d-none" role="dialog" aria-label="{{ t('agri_name') }}">
+    <div class="agri-chat-header">
+      <div class="d-flex align-items-center gap-2">
+        <span class="agri-avatar">A</span>
+        <div>
+          <div class="fw-bold lh-sm">{{ t('agri_name') }}</div>
+          <div class="small opacity-75" style="font-size: 0.75rem;">
+            <span class="agri-online-dot"></span>{{ t('agri_subtitle') }}
+          </div>
+        </div>
+      </div>
+      <button type="button" id="agri-chat-close" class="btn btn-sm btn-outline-light border-0 fs-5 lh-1" aria-label="Close">&times;</button>
+    </div>
+
+    <div id="agri-chat-messages" class="agri-chat-messages">
+      <div class="agri-msg agri-msg-bot">{{ t('agri_welcome') }}</div>
+    </div>
+
+    <div class="agri-quick-chips">
+      <button type="button" class="agri-chip" data-prompt="{{ t('agri_chip_accuracy') }}">{{ t('agri_chip_accuracy') }}</button>
+      <button type="button" class="agri-chip" data-prompt="{{ t('agri_chip_hnb') }}">{{ t('agri_chip_hnb') }}</button>
+      <button type="button" class="agri-chip" data-prompt="{{ t('agri_chip_crops') }}">{{ t('agri_chip_crops') }}</button>
+      <button type="button" class="agri-chip" data-prompt="{{ t('agri_chip_sample') }}">N=90 P=42 K=43...</button>
+    </div>
+
+    <form id="agri-chat-form" class="agri-chat-input-area">
+      <input type="text" id="agri-chat-input" class="form-control form-control-sm"
+             placeholder="{{ t('agri_input_placeholder') }}" autocomplete="off" required>
+      <button type="submit" class="btn btn-agro btn-sm px-3">{{ t('agri_send') }}</button>
+    </form>
+  </div>
 
   <!-- Footer -->
   <footer class="mt-auto text-center">

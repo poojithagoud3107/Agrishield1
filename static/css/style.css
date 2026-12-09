@@ -1,16 +1,19 @@
-/* Agricultural Decision Support System Styling */
+/* Official Agricultural Decision Support System Styling */
 :root {
-  --primary-green: #2d6a4f;
-  --dark-green: #1b4332;
-  --light-green: #d8f3dc;
-  --accent-green: #52b788;
-  --soil-brown: #6f4e37;
-  --soil-light: #b08968;
-  --soil-sand: #f4ede4;
-  --bg-light: #f8faf8;
-  --text-dark: #212529;
-  --text-muted: #6c757d;
-  --border-color: #e2e8f0;
+  --primary-green: #1e5631;
+  --dark-green: #123720;
+  --mid-green: #2d6a4f;
+  --light-green: #e6f4ea;
+  --accent-green: #40916c;
+  --gold-accent: #d4a373;
+  --soil-brown: #6b4423;
+  --soil-light: #9c6b43;
+  --soil-sand: #f6efe8;
+  --bg-light: #f4f7f5;
+  --surface-white: #ffffff;
+  --text-dark: #1b2620;
+  --text-muted: #5b6962;
+  --border-color: #dce5df;
 }
 
 body {
@@ -20,17 +23,28 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  line-height: 1.6;
 }
 
 main {
   flex: 1 0 auto;
 }
 
+/* Official Institutional Top Strip */
+.official-top-strip {
+  background-color: #0b2214;
+  color: #cbe7d5;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 /* Navbar */
 .navbar-custom {
-  background-color: var(--dark-green);
-  border-bottom: 3px solid var(--accent-green);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  background: linear-gradient(90deg, var(--dark-green) 0%, var(--primary-green) 100%);
+  border-bottom: 3px solid var(--gold-accent);
+  box-shadow: 0 4px 14px rgba(11, 34, 20, 0.16);
 }
 
 .navbar-brand {
@@ -39,36 +53,58 @@ main {
   font-size: 1.25rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(212, 163, 115, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-link {
-  color: #e0f2e9 !important;
+  color: #e6f4ea !important;
   font-weight: 500;
+  font-size: 0.94rem;
   transition: all 0.2s ease;
-  padding: 0.5rem 0.85rem !important;
-  border-radius: 6px;
+  padding: 0.48rem 0.85rem !important;
+  border-radius: 8px;
 }
 
 .nav-link:hover, .nav-link.active {
   color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Cards */
+/* Official Cards & Elevation */
 .card {
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(18, 55, 32, 0.05);
+  background: var(--surface-white);
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
 
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 55, 32, 0.09);
+}
+
 .card-header-agro {
-  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
   color: #ffffff;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.35rem;
   font-weight: 600;
   border-bottom: none;
 }
@@ -76,12 +112,73 @@ main {
 .card-header-soil {
   background: linear-gradient(135deg, var(--soil-brown), var(--soil-light));
   color: #ffffff;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.35rem;
   font-weight: 600;
   border-bottom: none;
 }
 
-/* Badges & Accents */
+/* Hero Banner (Official Presentation) */
+.hero-banner {
+  background: radial-gradient(circle at top right, rgba(212, 163, 115, 0.16), transparent 45%),
+              linear-gradient(135deg, #0f2e1b 0%, #1e5631 58%, #2d6a4f 100%);
+  color: #ffffff;
+  padding: 3.5rem 2rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 46, 27, 0.2);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(212, 163, 115, 0.55);
+  color: #f8edeb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  color: #d8f3dc;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* Executive KPI Strip */
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--primary-green);
+  border-radius: 12px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(18, 55, 32, 0.04);
+  height: 100%;
+}
+
+.kpi-card.kpi-soil {
+  border-top-color: var(--soil-brown);
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--dark-green);
+  line-height: 1.2;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Badges & Buttons */
 .badge-agro {
   background-color: var(--light-green);
   color: var(--dark-green);
@@ -98,15 +195,14 @@ main {
   border-radius: 20px;
 }
 
-/* Buttons */
 .btn-agro {
   background-color: var(--primary-green);
   border-color: var(--primary-green);
   color: #ffffff;
   font-weight: 600;
-  padding: 0.6rem 1.4rem;
-  border-radius: 8px;
-  transition: background-color 0.2s ease;
+  padding: 0.62rem 1.45rem;
+  border-radius: 9px;
+  transition: all 0.2s ease;
 }
 
 .btn-agro:hover {
@@ -115,48 +211,53 @@ main {
   color: #ffffff;
 }
 
+.btn-gold {
+  background-color: var(--gold-accent);
+  border-color: var(--gold-accent);
+  color: #1a1a1a;
+  font-weight: 700;
+  padding: 0.62rem 1.45rem;
+  border-radius: 9px;
+  transition: all 0.2s ease;
+}
+
+.btn-gold:hover {
+  background-color: #c38e59;
+  border-color: #c38e59;
+  color: #111111;
+}
+
 .btn-soil {
   background-color: var(--soil-brown);
   border-color: var(--soil-brown);
   color: #ffffff;
   font-weight: 600;
-  padding: 0.6rem 1.4rem;
-  border-radius: 8px;
+  padding: 0.62rem 1.45rem;
+  border-radius: 9px;
 }
 
 .btn-soil:hover {
-  background-color: #553b28;
-  border-color: #553b28;
+  background-color: #523319;
+  border-color: #523319;
   color: #ffffff;
-}
-
-/* Hero Section */
-.hero-banner {
-  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
-  color: #ffffff;
-  padding: 3.5rem 1rem;
-  border-radius: 16px;
-  margin-bottom: 2.5rem;
-  box-shadow: 0 8px 24px rgba(27, 67, 50, 0.18);
-}
-
-.hero-subtitle {
-  color: #b7e4c7;
-  font-size: 1.15rem;
-  font-weight: 500;
 }
 
 /* Form Styles */
 .form-label {
   font-weight: 600;
-  color: #2b3a32;
+  color: #24332b;
   font-size: 0.92rem;
   margin-bottom: 0.3rem;
 }
 
+.form-control, .form-select {
+  border-radius: 8px;
+  border-color: #cfdcd3;
+}
+
 .form-control:focus, .form-select:focus {
   border-color: var(--accent-green);
-  box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.25);
+  box-shadow: 0 0 0 0.22rem rgba(64, 145, 108, 0.22);
 }
 
 .input-hint {
@@ -164,35 +265,191 @@ main {
   color: var(--text-muted);
 }
 
-/* Tables */
-.table-agro thead {
-  background-color: var(--light-green);
-  color: var(--dark-green);
-}
-
 /* Footer */
 footer {
-  background-color: #12251b;
-  color: #c7ded2;
-  padding: 1.75rem 0;
+  background-color: #0e2417;
+  color: #cfe5d8;
+  padding: 2rem 0;
   font-size: 0.9rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 3px solid var(--gold-accent);
 }
 
 /* Disclaimers */
 .disclaimer-box {
   background-color: #fff9e6;
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #e09f3e;
   padding: 1rem 1.25rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.88rem;
-  color: #78350f;
+  color: #6b3b09;
+}
+
+/* =========================================================
+   AGRI PERSONAL MULTILINGUAL AI CHATBOT WIDGET
+   ========================================================= */
+.agri-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+  color: #ffffff;
+  border: 2px solid var(--gold-accent);
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(11, 34, 20, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agri-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 34, 20, 0.36);
+}
+
+.agri-chat-drawer {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  height: 520px;
+  max-height: calc(100vh - 110px);
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(11, 34, 20, 0.24);
+  z-index: 1055;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.agri-chat-drawer.d-none {
+  display: none !important;
+}
+
+.agri-chat-header {
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+.agri-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold-accent);
+  color: #123720;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.agri-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52e082;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.agri-chat-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem;
+  background-color: #f6f9f7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.agri-msg {
+  max-width: 86%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.89rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.agri-msg-bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+.agri-msg-user {
+  align-self: flex-end;
+  background: var(--primary-green);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.agri-quick-chips {
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.agri-chip {
+  border: 1px solid #bfd3c6;
+  background: #eff7f2;
+  color: var(--dark-green);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.agri-chip:hover {
+  background: var(--primary-green);
+  color: #ffffff;
+  border-color: var(--primary-green);
+}
+
+.agri-chat-input-area {
+  padding: 0.65rem 0.75rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.5rem;
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .hero-banner {
-    padding: 2rem 1rem;
+    padding: 2.2rem 1.2rem;
     text-align: center;
+  }
+  .agri-chat-drawer {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 80px;
+  }
+  .agri-fab {
+    right: 14px;
+    bottom: 16px;
   }
 }

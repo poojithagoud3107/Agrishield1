@@ -1,9 +1,9 @@
 /**
- * Agricultural Decision Support System Client-Side Interactions
+ * Agricultural Decision Support System Client-Side Interactions & Agri AI Assistant
  */
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Client-side quick-fill presets for demonstration / testing
+  // 1. Client-side quick-fill presets for demonstration / testing
   const presets = {
     rice: {
       n: 90,
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Client-side form validation before submitting
+  // 2. Client-side form validation before submitting
   const form = document.getElementById("prediction-form");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -85,5 +85,94 @@ document.addEventListener("DOMContentLoaded", function () {
         alert(msg);
       }
     });
+  }
+
+  // 3. Agri Personal Multilingual AI Chatbot Drawer
+  const agriFab = document.getElementById("agri-fab");
+  const agriDrawer = document.getElementById("agri-chat-drawer");
+  const agriClose = document.getElementById("agri-chat-close");
+  const agriForm = document.getElementById("agri-chat-form");
+  const agriInput = document.getElementById("agri-chat-input");
+  const agriMessages = document.getElementById("agri-chat-messages");
+  const agriChips = document.querySelectorAll(".agri-chip");
+
+  function openAgriChat() {
+    if (!agriDrawer) return;
+    agriDrawer.classList.remove("d-none");
+    if (agriInput) agriInput.focus();
+  }
+
+  function closeAgriChat() {
+    if (!agriDrawer) return;
+    agriDrawer.classList.add("d-none");
+  }
+
+  window.openAgriChat = openAgriChat;
+
+  if (agriFab && agriDrawer) {
+    agriFab.addEventListener("click", function () {
+      if (agriDrawer.classList.contains("d-none")) {
+        openAgriChat();
+      } else {
+        closeAgriChat();
+      }
+    });
+  }
+
+  if (agriClose) {
+    agriClose.addEventListener("click", closeAgriChat);
+  }
+
+  function appendChatMessage(text, isUser) {
+    if (!agriMessages) return;
+    const bubble = document.createElement("div");
+    bubble.className = "agri-msg " + (isUser ? "agri-msg-user" : "agri-msg-bot");
+    bubble.textContent = text;
+    agriMessages.appendChild(bubble);
+    agriMessages.scrollTop = agriMessages.scrollHeight;
+  }
+
+  async function sendToAgri(messageText) {
+    const trimmed = messageText.trim();
+    if (!trimmed) return;
+
+    appendChatMessage(trimmed, true);
+    if (agriInput) agriInput.value = "";
+
+    try {
+      const resp = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: trimmed })
+      });
+      if (!resp.ok) {
+        appendChatMessage("Unable to reach Agri assistant right now.", false);
+        return;
+      }
+      const data = await resp.json();
+      appendChatMessage(data.reply || "...", false);
+    } catch (err) {
+      appendChatMessage("Connection error while contacting Agri.", false);
+    }
+  }
+
+  if (agriForm && agriInput) {
+    agriForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sendToAgri(agriInput.value);
+    });
+  }
+
+  agriChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      const promptText = chip.dataset.prompt || chip.textContent;
+      sendToAgri(promptText);
+    });
+  });
+
+  // Optional hero trigger button
+  const heroAgriBtn = document.getElementById("hero-open-agri");
+  if (heroAgriBtn) {
+    heroAgriBtn.addEventListener("click", openAgriChat);
   }
 });

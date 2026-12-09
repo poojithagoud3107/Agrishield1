@@ -13,10 +13,11 @@ from i18n.domain_terms import (
     SUPPORTED_LANGUAGES,
     VALID_LANG_CODES,
 )
+from i18n.ui_agri import UI_AGRI_TRANSLATIONS
 from i18n.ui_core import UI_CORE_TRANSLATIONS
 from i18n.ui_docs import UI_DOCS_TRANSLATIONS
 
-ALL_UI_TRANSLATIONS = {**UI_CORE_TRANSLATIONS, **UI_DOCS_TRANSLATIONS}
+ALL_UI_TRANSLATIONS = {**UI_CORE_TRANSLATIONS, **UI_DOCS_TRANSLATIONS, **UI_AGRI_TRANSLATIONS}
 
 
 def normalize_lang(lang_code: str | None) -> str:

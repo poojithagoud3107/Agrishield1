@@ -7,7 +7,7 @@ Author / Role: Senior ML Engineer & Academic Mentor
 import os
 import sys
 from urllib.parse import urlparse
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 
 import config
 from i18n import (
@@ -20,6 +20,7 @@ from i18n import (
     translate_fertilizer,
     translate_soil,
 )
+from services.agri_chatbot import agri_chatbot
 from services.predictor import predictor
 
 app = Flask(__name__)
@@ -80,8 +81,9 @@ def set_language(lang_code):
 
 @app.route("/")
 def index():
-    """Home landing page with system overview and navigation."""
-    return render_template("index.html")
+    """Home landing page with official KPI dashboard and system overview."""
+    metrics_data = predictor.get_evaluation_metrics()
+    return render_template("index.html", metrics=metrics_data)
 
 
 @app.route("/predict", methods=["GET", "POST"])
@@ -214,6 +216,16 @@ def about():
 def methodology():
     """System architecture, training workflows, and live inference pipeline."""
     return render_template("methodology.html")
+
+
+@app.route("/api/chat", methods=["POST"])
+def api_chat():
+    """Multilingual conversational AI endpoint powered by Agri."""
+    payload = request.get_json(silent=True) or {}
+    message = str(payload.get("message", ""))
+    active_lang = get_current_lang()
+    result = agri_chatbot.reply(message, active_lang=active_lang)
+    return jsonify(result)
 
 
 @app.errorhandler(404)
